@@ -43,3 +43,19 @@ jobs:
 
       - name: Run quality gate
         run: pnpm quality
+
+      - name: Create deployment package
+        if: github.ref == 'refs/heads/main'
+        run: |
+          mkdir -p release
+          git archive --format=zip \
+            --output=release/finance-analytics-api.zip HEAD
+
+      - name: Upload deployment artifact
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: finance-analytics-api
+          path: release/finance-analytics-api.zip
+          retention-days: 30
+          if-no-files-found: error
