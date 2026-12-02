@@ -25,7 +25,9 @@ async function bootstrap() {
   if (configService.get('SWAGGER_ENABLED') === 'true') {
     const swaggerConfig = new DocumentBuilder()
       .setTitle('Financial Analytics API')
-      .setDescription('Financial analytics and market simulation platform.')
+      .setDescription(
+        'Financial analytics and market simulation platform. Production infrastructure validated.',
+      )
       .setVersion(configService.getOrThrow<string>('APP_VERSION'))
       .build();
 

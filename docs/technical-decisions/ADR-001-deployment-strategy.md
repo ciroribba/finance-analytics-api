@@ -2,7 +2,7 @@
 # ADR-001: Deployment Strategy
 
 - Status: Accepted
-- Date: 2026-12-01
+- Last updated: 2026-12-02
 - Scope: Backend Infrastructure
 
 ## Context
@@ -15,15 +15,19 @@ The project must operate within the existing Hostinger
 Premium hosting plan without additional infrastructure
 costs.
 
-Automatic deployment is not available under the current
-hosting configuration.
+The initial deployment strategy assumed that automatic
+deployment was unavailable.
+
+During the infrastructure Technical Spike, Hostinger
+successfully deployed the application through its native
+GitHub integration.
 
 ## Decision
 
-Adopt a Continuous Integration and Continuous Delivery
-strategy with manual production deployment.
+Adopt a CI/CD strategy based on GitHub Actions and
+Hostinger's native GitHub integration.
 
-GitHub Actions will be responsible for:
+GitHub Actions is responsible for:
 
 - Dependency installation.
 - Formatting validation.
@@ -34,60 +38,95 @@ GitHub Actions will be responsible for:
 - Production compilation.
 - Deployment package generation.
 
-Production deployment will be performed manually
-using the validated deployment artifact.
+Hostinger is responsible for:
+
+- Repository integration.
+- Dependency installation.
+- Application compilation.
+- Production runtime management.
+- Environment configuration.
+- HTTPS availability.
+
+Automatic deployment from the protected main branch
+is the target deployment strategy and remains subject
+to final validation.
+
+Manual ZIP deployment remains a fallback option.
+
+## Production Configuration
+
+| Setting | Value |
+| --- | --- |
+| Hosting | Hostinger Premium |
+| Framework | NestJS |
+| Runtime | Node.js 24.x |
+| Package manager | pnpm |
+| Source branch | main |
+| Build command | pnpm run build |
+| Output directory | dist |
+
+## Quality Controls
+
+Every change intended for production must:
+
+1. Be developed in a separate branch.
+2. Be submitted through a pull request.
+3. Pass all required CI checks.
+4. Be merged into the protected main branch.
+5. Pass production smoke tests after deployment.
+
+## Known Limitations
+
+Hostinger may initiate deployment immediately after
+a merge into main.
+
+Deployment is not explicitly gated by the post-merge
+GitHub Actions execution.
+
+The required pre-merge quality gate mitigates this risk.
 
 ## Alternatives Considered
 
-### Automatic Deployment to Hostinger
+### Manual ZIP Deployment
 
-Rejected because it is not available under the
-current hosting configuration.
+Retained as a fallback strategy.
 
 ### External Hosting Provider
 
-Render and Koyeb remain potential alternatives
-if Hostinger cannot support the application runtime.
-
-### Manual Deployment with Automated Quality Gates
-
-Accepted because it balances engineering quality,
-infrastructure constraints, and operational costs.
+Render and Koyeb remain infrastructure alternatives
+if Hostinger limitations affect future requirements.
 
 ## Consequences
 
 ### Positive
 
-- Automated quality validation.
-- Explicit production release control.
-- Reproducible deployment packages.
-- Independent infrastructure strategy.
+- Automated code quality validation.
+- Reduced deployment overhead.
+- Protected production source branch.
+- Independent deployment artifacts.
 - No additional hosting costs within current limits.
 
 ### Negative
 
-- Manual production deployment.
-- Additional release verification steps.
-- Potential human error during deployment.
-
-## Quality Controls
-
-Every production release must:
-
-1. Originate from the protected main branch.
-2. Pass all required CI checks.
-3. Be associated with an identifiable commit.
-4. Use a validated deployment package.
-5. Pass production smoke tests.
+- Dependency on Hostinger's deployment integration.
+- Limited infrastructure customization.
+- Potential timing differences between CI and deployment.
 
 ## Validation Status
 
-The production deployment process must be verified
-through the infrastructure Technical Spike.
+- [x] NestJS production deployment.
+- [x] HTTPS availability.
+- [x] Health API.
+- [x] Swagger UI.
+- [x] OpenAPI specification.
+- [x] Production environment configuration.
+- [x] CORS validation.
+- [ ] Automatic redeployment after merging into main.
 
 ## Future Considerations
 
-- Automated deployment when supported.
 - Versioned GitHub Releases.
 - Deployment rollback strategy.
-- Infrastructure monitoring.
+- Application monitoring.
+- Explicit release promotion.
+- Deployment observability.
