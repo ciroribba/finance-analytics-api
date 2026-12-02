@@ -36,7 +36,6 @@ GitHub Actions is responsible for:
 - Unit testing.
 - E2E testing.
 - Production compilation.
-- Deployment package generation.
 
 Hostinger is responsible for:
 
@@ -130,3 +129,5 @@ if Hostinger limitations affect future requirements.
 - Application monitoring.
 - Explicit release promotion.
 - Deployment observability.
+- On-demand deployment artifact generation.
+- Versioned release packages.
