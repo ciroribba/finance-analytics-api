@@ -126,6 +126,7 @@ Manual deployment packages remain a fallback option.
 Architecture decisions are documented in
 `docs/technical-decisions/`.
 
+
 ## Roadmap
 
 - [x] NestJS application foundation
@@ -135,14 +136,21 @@ Architecture decisions are documented in
 - [x] Unit testing
 - [x] E2E testing
 - [x] Quality gate
-- [ ] Continuous integration
-- [ ] Production deployment
+- [x] GitHub repository rulesets
+- [x] Pull request-based workflow
+- [x] Continuous integration
+- [x] Production deployment
+- [x] HTTPS configuration
+- [x] CORS configuration and validation
+- [x] Production smoke testing
+- [x] Continuous deployment
 - [ ] Angular integration
 - [ ] Financial simulation engine
 - [ ] Historical market data
 - [ ] Portfolio analytics
 - [ ] Risk metrics
 - [ ] Market scenario simulation
+
 
 ## Data Disclaimer
 

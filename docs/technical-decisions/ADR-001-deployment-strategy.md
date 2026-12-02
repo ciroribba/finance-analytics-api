@@ -47,8 +47,10 @@ Hostinger is responsible for:
 - HTTPS availability.
 
 Automatic deployment from the protected main branch
-is the target deployment strategy and remains subject
-to final validation.
+has been successfully validated.
+
+Hostinger automatically detects repository changes
+and deploys the application without manual intervention.
 
 Manual ZIP deployment remains a fallback option.
 
@@ -83,6 +85,13 @@ Deployment is not explicitly gated by the post-merge
 GitHub Actions execution.
 
 The required pre-merge quality gate mitigates this risk.
+
+- Automatic deployment may experience a delay between
+  the GitHub merge and deployment initialization.
+- GitHub Actions and Hostinger deployment executions
+  are independent.
+- Deployment artifacts are no longer generated during
+  regular CI executions.
 
 ## Alternatives Considered
 
@@ -120,7 +129,7 @@ if Hostinger limitations affect future requirements.
 - [x] OpenAPI specification.
 - [x] Production environment configuration.
 - [x] CORS validation.
-- [ ] Automatic redeployment after merging into main.
+- [x] Automatic redeployment after merging into main.
 
 ## Future Considerations
 
