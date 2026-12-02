@@ -96,6 +96,33 @@ pnpm build
 pnpm start:prod
 ```
 
+## Production Environment
+
+The API is deployed on Hostinger Premium using
+a Node.js 24 runtime.
+
+### Public Endpoints
+
+| Resource | URL |
+| --- | --- |
+| Health API | https://api-finance.cirodaniel.com/api/v1/health |
+| Swagger UI | https://api-finance.cirodaniel.com/docs |
+| OpenAPI JSON | https://api-finance.cirodaniel.com/docs-json |
+
+### Engineering Workflow
+
+The project uses a protected main branch and a
+pull request-based development workflow.
+
+All changes must pass the automated quality gate
+before integration.
+
+GitHub Actions also generates deployment artifacts
+to support manual deployment when necessary.
+
+Architecture decisions are documented in
+`docs/technical-decisions/`.
+
 ## Roadmap
 
 - [x] NestJS application foundation
