@@ -117,8 +117,11 @@ pull request-based development workflow.
 All changes must pass the automated quality gate
 before integration.
 
-GitHub Actions also generates deployment artifacts
-to support manual deployment when necessary.
+GitHub Actions validates code quality and production
+compilation, while Hostinger manages application
+deployment through its native GitHub integration.
+
+Manual deployment packages remain a fallback option.
 
 Architecture decisions are documented in
 `docs/technical-decisions/`.
